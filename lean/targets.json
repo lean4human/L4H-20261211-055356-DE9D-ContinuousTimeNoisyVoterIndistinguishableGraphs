@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055356-DE9D-ContinuousTimeNoisyVoterIndistinguishableGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist two non-isomorphic rooted graphs $(G_1,u_1)$ and $(G_2,u_2)$ and a common noise parameter $\\varepsilon\\in(0,1)$ for which continuous-time noisy voter observations at the respective roots are asymptotically indistinguishable?\n\nFor each positive integer $n$, the observation under hypothesis $i$ is the entire root-opinion path $O_i^{(n)}=(X_t^{(i)}(u_i))_{0\\le t\\le n}$ in $\\{0,1\\}^{[0,n]}$, equipped with the product $\\sigma$-algebra. The pair is indistinguishable if there is no sequence of measurable decision sets $A_n\\subseteq\\{0,1\\}^{[0,n]}$ such that\n$$\n\\mathbb P_1(O_1^{(n)}\\in A_n)\\longrightarrow 1,\\qquad\n\\mathbb P_2(O_2^{(n)}\\in A_n)\\longrightarrow 0\n\\quad\\text{as }n\\to\\infty.\n$$\nHere $A_n$ is the region in which the test declares the first rooted graph, and $\\mathbb P_i$ is the law of the process on $G_i$.",
+          "title": "Can two rooted graphs be indistinguishable in the continuous-time noisy voter model?",
+          "value": "This asks whether the full time record at one vertex can fail to distinguish two different rooted graphs even when updates occur asynchronously and the noise is positive. An answer identifies a limitation or an identifiability property of local observation."
+        },
+        "zh": {
+          "statement": "是否存在两张互不同构的有根图 $(G_1,u_1)$ 和 $(G_2,u_2)$，以及同一个噪声参数 $\\varepsilon\\in(0,1)$，使得连续时间带噪声投票模型在各自根处的观测渐近不可区分？\n\n对每个正整数 $n$，在第 $i$ 个假设下观测到完整的根意见轨迹 $O_i^{(n)}=(X_t^{(i)}(u_i))_{0\\le t\\le n}$。轨迹空间 $\\{0,1\\}^{[0,n]}$ 配备乘积 $\\sigma$-代数。若不存在可测判别区域序列 $A_n\\subseteq\\{0,1\\}^{[0,n]}$ 使得\n$$\n\\mathbb P_1(O_1^{(n)}\\in A_n)\\longrightarrow 1,\\qquad\n\\mathbb P_2(O_2^{(n)}\\in A_n)\\longrightarrow 0\n\\quad\\text{当 }n\\to\\infty,\n$$\n则称这对有根图不可区分。这里 $A_n$ 是判为第一张有根图的区域，$\\mathbb P_i$ 是图 $G_i$ 上过程的概率律。",
+          "title": "连续时间带噪声投票模型中是否存在不可区分的有根图对？",
+          "value": "本题考察顶点异步更新且噪声为正时，同一顶点的完整时间轨迹是否仍然可能无法区分两张不同构的有根图。解答将说明这种局部观测的识别能力。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Hagai Helman Tov",
+          "Maksim Zhukovskii"
+        ],
+        "locator": "The closing question of the opening paragraph of Section Seven point Four, Other models, on page thirty-four of the arXiv version. The graph and observation setup is in Section One on page two.",
+        "path": "README.md",
+        "prior_credit": "Benjamini, Helman Tov and Zhukovskii posed the continuous-time question in the opening paragraph of the subsection Other models. Their discrete-time result about stars motivates the question.",
+        "revision": "a094abbdba09a2ffc74326b2e3cc8820bc95a97d",
+        "sha256": "adbd548a3e047873306ad5f563063e70490efdb5606e8ce309789bec3c3d205e"
+      },
+      "state": "preparing",
+      "target_digest": "664c6ee910362e96e3c2e235b428f8b15269ca29121e8d37bcdf9e2fd1d7b654"
+    }
+  }
 }
