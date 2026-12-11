@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist two non-isomorphic rooted graphs $(G_1,u_1)$ and $(G_2,u_2)$ and a common noise parameter $\\varepsilon\\in(0,1)$ for which continuous-time noisy voter observations at the respective roots are asymptotically indistinguishable?",
+      "id": "rooted-pair-and-shared-noise",
+      "lean_fragment": "  ∃ (V W : Set ℕ) (G : SimpleGraph V) (H : SimpleGraph W) (u : V) (v : W) (ε : ℝ),\n    isGraph V G ∧ isGraph W H ∧ 0 < ε ∧ ε < 1 ∧\n    (¬ ∃ e : V ≃ W, (∀ x y : V, G.Adj x y ↔ H.Adj (e x) (e y)) ∧ e u = v) ∧\n    ∃ (μ : MeasureTheory.Measure (Sample V)) (ν : MeasureTheory.Measure (Sample W))\n      (X : Sample V → V → ℝ → Bool) (Y : Sample W → W → ℝ → Bool),\n      isModel V G ε μ X ∧ isModel W H ε ν Y ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each graph is simple, connected, and locally finite, with at least one neighbor at every vertex. Finite and infinite graphs are allowed. An isomorphism of rooted graphs must carry the first root to the second.",
+      "id": "allowable-graphs",
+      "lean_fragment": "  let isGraph (V : Set ℕ) (G : SimpleGraph V) : Prop :=\n    G.Connected ∧ (∀ v : V, (G.neighborSet v).Finite) ∧\n      (∀ v : V, ∃ w : V, G.Adj v w)\n  let Obs (n : ℕ) : Type := ↥(Set.Icc (0 : ℝ) (n : ℝ)) → Bool\n  let rootTrace (V : Set ℕ) (X : Sample V → V → ℝ → Bool)\n      (u : V) (n : ℕ) (ω : Sample V) : Obs n :=\n    fun t => X ω u t.val\n  ∃ (V W : Set ℕ) (G : SimpleGraph V) (H : SimpleGraph W) (u : V) (v : W) (ε : ℝ),\n    isGraph V G ∧ isGraph W H ∧ 0 < ε ∧ ε < 1 ∧\n    (¬ ∃ e : V ≃ W, (∀ x y : V, G.Adj x y ↔ H.Adj (e x) (e y)) ∧ e u = v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At time zero the vertices have independent fair opinions in $\\{0,1\\}$. Each vertex has an independent rate-one Poisson clock. At each ring, independently of the clocks, initial opinions and other rings' choices,",
+      "id": "initial-opinions-and-primitive-independence",
+      "lean_fragment": "  let isModel (V : Set ℕ) (G : SimpleGraph V) (ε : ℝ)\n      (μ : MeasureTheory.Measure (Sample V)) (X : Sample V → V → ℝ → Bool) : Prop :=\n    μ Set.univ = 1 ∧\n    ProbabilityTheory.iIndepFun (coordinate V) μ ∧\n    (∀ (v : V) (b : Bool), μ {ω | ω.1 v = b} = ENNReal.ofReal (1 / 2)) ∧\n    (∀ (v : V) (k : ℕ) (t : ℝ), 0 ≤ t →\n      (∀ b : Bool, μ {ω | t < (ω.2 v k).1 ∧ (ω.2 v k).2 = Sum.inl b} =\n        ENNReal.ofReal (Real.exp (-t) * (ε / 2))) ∧\n      (∀ w : V, G.Adj v w →\n        μ {ω | t < (ω.2 v k).1 ∧ (ω.2 v k).2 = Sum.inr w} =\n          ENNReal.ofReal (Real.exp (-t) * ((1 - ε) / (Nat.card (G.neighborSet v) : ℝ))))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each vertex has an independent rate-one Poisson clock. At each ring, independently of the clocks, initial opinions and other rings' choices, with probability $\\varepsilon$ the ringing vertex draws a fresh fair opinion and with probability $1-\\varepsilon$ it copies the opinion of a uniformly chosen neighbor immediately before the ring.",
+      "id": "poisson-clocks-and-update-marks",
+      "lean_fragment": "  let isModel (V : Set ℕ) (G : SimpleGraph V) (ε : ℝ)\n      (μ : MeasureTheory.Measure (Sample V)) (X : Sample V → V → ℝ → Bool) : Prop :=\n    μ Set.univ = 1 ∧\n    ProbabilityTheory.iIndepFun (coordinate V) μ ∧\n    (∀ (v : V) (b : Bool), μ {ω | ω.1 v = b} = ENNReal.ofReal (1 / 2)) ∧\n    (∀ (v : V) (k : ℕ) (t : ℝ), 0 ≤ t →\n      (∀ b : Bool, μ {ω | t < (ω.2 v k).1 ∧ (ω.2 v k).2 = Sum.inl b} =\n        ENNReal.ofReal (Real.exp (-t) * (ε / 2))) ∧\n      (∀ w : V, G.Adj v w →\n        μ {ω | t < (ω.2 v k).1 ∧ (ω.2 v k).2 = Sum.inr w} =\n          ENNReal.ofReal (Real.exp (-t) * ((1 - ε) / (Nat.card (G.neighborSet v) : ℝ))))) ∧\n    (∀ (v : V) (t : ℝ), Measurable (fun ω : Sample V => X ω v t)) ∧\n    μ {ω | ¬ followsUpdates V G X ω} = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The opinion after the update is the value at the ring time. The test observes only the opinion at the designated root.",
+      "id": "path-dynamics",
+      "lean_fragment": "  let ringTime (V : Set ℕ) (ω : Sample V) (v : V) (k : ℕ) : ℝ :=\n    Finset.sum (Finset.range (k + 1)) (fun j => (ω.2 v j).1)\n  let followsUpdates (V : Set ℕ) (G : SimpleGraph V)\n      (X : Sample V → V → ℝ → Bool) (ω : Sample V) : Prop :=\n    (∀ (v : V) (k : ℕ), 0 < (ω.2 v k).1) ∧\n    (∀ v : V, Filter.Tendsto (ringTime V ω v) Filter.atTop Filter.atTop) ∧\n    (∀ (v : V) (t : ℝ), 0 ≤ t → t < ringTime V ω v 0 → X ω v t = ω.1 v) ∧\n    (∀ (v : V) (k : ℕ) (t : ℝ),\n      ringTime V ω v k ≤ t → t < ringTime V ω v (k + 1) →\n        match (ω.2 v k).2 with\n        | Sum.inl b => X ω v t = b\n        | Sum.inr w =>\n          G.Adj v w ∧\n            ∃ s : ℝ, 0 ≤ s ∧ s < ringTime V ω v k ∧\n              ∀ r : ℝ, s ≤ r → r < ringTime V ω v k → X ω v t = X ω w r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, the observation under hypothesis $i$ is the entire root-opinion path $O_i^{(n)}=(X_t^{(i)}(u_i))_{0\\le t\\le n}$ in $\\{0,1\\}^{[0,n]}$, equipped with the product $\\sigma$-algebra.",
+      "id": "full-root-observation",
+      "lean_fragment": "  let Obs (n : ℕ) : Type := ↥(Set.Icc (0 : ℝ) (n : ℝ)) → Bool\n  let rootTrace (V : Set ℕ) (X : Sample V → V → ℝ → Bool)\n      (u : V) (n : ℕ) (ω : Sample V) : Obs n :=\n    fun t => X ω u t.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair is indistinguishable if there is no sequence of measurable decision sets $A_n\\subseteq\\{0,1\\}^{[0,n]}$ such that\n$$\n\\mathbb P_1(O_1^{(n)}\\in A_n)\\longrightarrow 1,\\qquad\n\\mathbb P_2(O_2^{(n)}\\in A_n)\\longrightarrow 0\n\\quad\\text{as }n\\to\\infty.\n$$",
+      "id": "asymptotic-testing-direction",
+      "lean_fragment": "      ¬ ∃ A : (n : ℕ) → Set (Obs n),\n        (∀ n, MeasurableSet (A n)) ∧\n        Filter.Tendsto (fun n : ℕ => μ {ω | rootTrace V X u n ω ∈ A n})\n          Filter.atTop (nhds 1) ∧\n        Filter.Tendsto (fun n : ℕ => ν {ω | rootTrace W Y v n ω ∈ A n})\n          Filter.atTop (nhds 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a094abbdba09a2ffc74326b2e3cc8820bc95a97d",
+  "reading": {
+    "en": {
+      "contribution": "The target states the existence of a pair of non-isomorphic rooted graphs sharing one noise level strictly between zero and one. It uses independent Poisson updates and excludes any sequence of measurable root-path decisions whose probabilities of being correct under both hypotheses tend to one.",
+      "credit": "Itai Benjamini, Hagai Helman Tov and Maksim Zhukovskii posed this question at the end of the opening paragraph of Other models on page thirty-four of the second arXiv version. Their discrete-time result for stars rooted at their centers motivates the continuous-time question.",
+      "motivation": "A single vertex reveals only its own opinion over time. The source asks whether observing its complete record can still leave two different rooted graphs asymptotically indistinguishable when updates are asynchronous and the noise is positive.",
+      "statement": "Do there exist two non-isomorphic rooted graphs $(G_1,u_1)$ and $(G_2,u_2)$ and a common noise parameter $\\varepsilon\\in(0,1)$ for which continuous-time noisy voter observations at the respective roots are asymptotically indistinguishable?\n\nFor each positive integer $n$, the observation under hypothesis $i$ is the entire root-opinion path $O_i^{(n)}=(X_t^{(i)}(u_i))_{0\\le t\\le n}$ in $\\{0,1\\}^{[0,n]}$, equipped with the product $\\sigma$-algebra. The pair is indistinguishable if there is no sequence of measurable decision sets $A_n\\subseteq\\{0,1\\}^{[0,n]}$ such that\n$$\n\\mathbb P_1(O_1^{(n)}\\in A_n)\\longrightarrow 1,\\qquad\n\\mathbb P_2(O_2^{(n)}\\in A_n)\\longrightarrow 0\n\\quad\\text{as }n\\to\\infty.\n$$\nHere $A_n$ is the region in which the test declares the first rooted graph, and $\\mathbb P_i$ is the law of the process on $G_i$.",
+      "title": "Can two rooted graphs be indistinguishable in the continuous-time noisy voter model?"
+    },
+    "zh": {
+      "contribution": "形式化命题询问是否存在两张不同构的有根图，共用一个严格介于零和一之间的噪声参数。顶点按独立泊松时钟更新，条件排除在两种假设下判对概率都趋于一的可测根轨迹判别序列。",
+      "credit": "Itai Benjamini、Hagai Helman Tov 和 Maksim Zhukovskii 在第二版预印本第三十四页“其他模型”首段末提出本题。他们关于中心为根的星图的离散时间定理提供了连续时间问题的动机。",
+      "motivation": "在单个顶点只能观测该处的意见随时间变化。原文追问，在顶点异步更新且噪声为正时，即使看到完整的根意见记录，是否仍可能无法渐近区分两张不同构的有根图。",
+      "statement": "是否存在两张互不同构的有根图 $(G_1,u_1)$ 和 $(G_2,u_2)$，以及同一个噪声参数 $\\varepsilon\\in(0,1)$，使得连续时间带噪声投票模型在各自根处的观测渐近不可区分？\n\n对每个正整数 $n$，在第 $i$ 个假设下观测到完整的根意见轨迹 $O_i^{(n)}=(X_t^{(i)}(u_i))_{0\\le t\\le n}$。轨迹空间 $\\{0,1\\}^{[0,n]}$ 配备乘积 $\\sigma$-代数。若不存在可测判别区域序列 $A_n\\subseteq\\{0,1\\}^{[0,n]}$ 使得\n$$\n\\mathbb P_1(O_1^{(n)}\\in A_n)\\longrightarrow 1,\\qquad\n\\mathbb P_2(O_2^{(n)}\\in A_n)\\longrightarrow 0\n\\quad\\text{当 }n\\to\\infty,\n$$\n则称这对有根图不可区分。这里 $A_n$ 是判为第一张有根图的区域，$\\mathbb P_i$ 是图 $G_i$ 上过程的概率律。",
+      "title": "连续时间带噪声投票模型中是否存在不可区分的有根图对？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055356-DE9D-ContinuousTimeNoisyVoterIndistinguishableGraphs",
+  "review_scope": {
+    "boundary_cases": "Noise endpoints and a vertex with no neighbor are outside the specified update law. All windows include time zero and their right endpoint. Adding a horizon of length zero and restricting to integer windows preserve the asymptotic testing condition.",
+    "correspondence": {
+      "conclusion": "The proposition asks for existence of a non-isomorphic rooted pair at one common noise level such that no measurable decision sequence on full root prefixes can be correct with probability tending to one under both graph hypotheses.",
+      "correspondence": "The graph and model witnesses appear before the negated decision-sequence quantifier. Membership in the common region tends to probability one under the first law and zero under the second law in the excluded test.",
+      "definitions": "The review connects the root observation test in Section One, the non-isomorphic rooted comparison in Section Seven, and the asynchronous mechanism in Other models.",
+      "hypotheses": "Both graphs are connected, simple and locally finite with nonempty neighborhoods. The models share one strictly intermediate noise level, independent fair initial bits and the unit-rate Poisson update convention.",
+      "reviewer": "site-review-Yg91qhdf1JWog_4_-B5jmfqLtW8o6s-tHwTtN6q9V5c",
+      "scope": "This is the separately posed continuous-time question in the original authors’ paper. Its domain includes connected locally finite finite and infinite graphs. The paper’s discrete-time star theorem and the separately posed repetition variance question give context.",
+      "source_statement": "The independent question appears in the closing sentence of the opening paragraph of Other models on printed and PDF page thirty-four of the second arXiv version."
+    },
+    "dependencies": "The statement imports Mathlib and defines the model, both root traces and the testing condition inside one closed proposition. Measurability is coordinatewise on the product space. Lean elaboration belongs to the service and topic repository CI.",
+    "domains": "Each rooted connected locally finite graph has countably many vertices by exhaustion by finite balls. The encoding on subsets of the natural numbers includes every such graph, and observations range over closed real intervals.",
+    "nonvacuity": "Positive finite degrees normalize the copying law. Independent marked exponential waits define a product model, and the positive refresh probability gives almost-sure termination of ancestral traces for the countable collection of clock events.",
+    "preparer": "site-publication-a094abbdba09a2ffc74326b2e3cc8820bc95a97d",
+    "reviewer": "site-review-Yg91qhdf1JWog_4_-B5jmfqLtW8o6s-tHwTtN6q9V5c",
+    "source_sha256": "adbd548a3e047873306ad5f563063e70490efdb5606e8ce309789bec3c3d205e",
+    "target_digest": "664c6ee910362e96e3c2e235b428f8b15269ca29121e8d37bcdf9e2fd1d7b654"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Hagai Helman Tov",
+      "Maksim Zhukovskii"
+    ],
+    "locator": "The closing question of the opening paragraph of Section Seven point Four, Other models, on page thirty-four of the arXiv version. The graph and observation setup is in Section One on page two.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Helman Tov and Zhukovskii posed the continuous-time question in the opening paragraph of the subsection Other models. Their discrete-time result about stars motivates the question.",
+    "revision": "a094abbdba09a2ffc74326b2e3cc8820bc95a97d",
+    "sha256": "adbd548a3e047873306ad5f563063e70490efdb5606e8ce309789bec3c3d205e"
+  },
+  "source_digest": "adbd548a3e047873306ad5f563063e70490efdb5606e8ce309789bec3c3d205e",
+  "sources": {
+    "README.md": {
+      "sha256": "adbd548a3e047873306ad5f563063e70490efdb5606e8ce309789bec3c3d205e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Sample (V : Set ℕ) : Type :=\n    (V → Bool) × (V → ℕ → ℝ × (Bool ⊕ V))\n  let coordinate (V : Set ℕ) (i : V ⊕ (V × ℕ)) (ω : Sample V) :\n      Bool ⊕ (ℝ × (Bool ⊕ V)) :=\n    match i with\n    | Sum.inl v => Sum.inl (ω.1 v)\n    | Sum.inr j => Sum.inr (ω.2 j.1 j.2)\n  let ringTime (V : Set ℕ) (ω : Sample V) (v : V) (k : ℕ) : ℝ :=\n    Finset.sum (Finset.range (k + 1)) (fun j => (ω.2 v j).1)\n  let followsUpdates (V : Set ℕ) (G : SimpleGraph V)\n      (X : Sample V → V → ℝ → Bool) (ω : Sample V) : Prop :=\n    (∀ (v : V) (k : ℕ), 0 < (ω.2 v k).1) ∧\n    (∀ v : V, Filter.Tendsto (ringTime V ω v) Filter.atTop Filter.atTop) ∧\n    (∀ (v : V) (t : ℝ), 0 ≤ t → t < ringTime V ω v 0 → X ω v t = ω.1 v) ∧\n    (∀ (v : V) (k : ℕ) (t : ℝ),\n      ringTime V ω v k ≤ t → t < ringTime V ω v (k + 1) →\n        match (ω.2 v k).2 with\n        | Sum.inl b => X ω v t = b\n        | Sum.inr w =>\n          G.Adj v w ∧\n            ∃ s : ℝ, 0 ≤ s ∧ s < ringTime V ω v k ∧\n              ∀ r : ℝ, s ≤ r → r < ringTime V ω v k → X ω v t = X ω w r)\n  let isModel (V : Set ℕ) (G : SimpleGraph V) (ε : ℝ)\n      (μ : MeasureTheory.Measure (Sample V)) (X : Sample V → V → ℝ → Bool) : Prop :=\n    μ Set.univ = 1 ∧\n    ProbabilityTheory.iIndepFun (coordinate V) μ ∧\n    (∀ (v : V) (b : Bool), μ {ω | ω.1 v = b} = ENNReal.ofReal (1 / 2)) ∧\n    (∀ (v : V) (k : ℕ) (t : ℝ), 0 ≤ t →\n      (∀ b : Bool, μ {ω | t < (ω.2 v k).1 ∧ (ω.2 v k).2 = Sum.inl b} =\n        ENNReal.ofReal (Real.exp (-t) * (ε / 2))) ∧\n      (∀ w : V, G.Adj v w →\n        μ {ω | t < (ω.2 v k).1 ∧ (ω.2 v k).2 = Sum.inr w} =\n          ENNReal.ofReal (Real.exp (-t) * ((1 - ε) / (Nat.card (G.neighborSet v) : ℝ))))) ∧\n    (∀ (v : V) (t : ℝ), Measurable (fun ω : Sample V => X ω v t)) ∧\n    μ {ω | ¬ followsUpdates V G X ω} = 0\n  let isGraph (V : Set ℕ) (G : SimpleGraph V) : Prop :=\n    G.Connected ∧ (∀ v : V, (G.neighborSet v).Finite) ∧\n      (∀ v : V, ∃ w : V, G.Adj v w)\n  let Obs (n : ℕ) : Type := ↥(Set.Icc (0 : ℝ) (n : ℝ)) → Bool\n  let rootTrace (V : Set ℕ) (X : Sample V → V → ℝ → Bool)\n      (u : V) (n : ℕ) (ω : Sample V) : Obs n :=\n    fun t => X ω u t.val\n  ∃ (V W : Set ℕ) (G : SimpleGraph V) (H : SimpleGraph W) (u : V) (v : W) (ε : ℝ),\n    isGraph V G ∧ isGraph W H ∧ 0 < ε ∧ ε < 1 ∧\n    (¬ ∃ e : V ≃ W, (∀ x y : V, G.Adj x y ↔ H.Adj (e x) (e y)) ∧ e u = v) ∧\n    ∃ (μ : MeasureTheory.Measure (Sample V)) (ν : MeasureTheory.Measure (Sample W))\n      (X : Sample V → V → ℝ → Bool) (Y : Sample W → W → ℝ → Bool),\n      isModel V G ε μ X ∧ isModel W H ε ν Y ∧\n      ¬ ∃ A : (n : ℕ) → Set (Obs n),\n        (∀ n, MeasurableSet (A n)) ∧\n        Filter.Tendsto (fun n : ℕ => μ {ω | rootTrace V X u n ω ∈ A n})\n          Filter.atTop (nhds 1) ∧\n        Filter.Tendsto (fun n : ℕ => ν {ω | rootTrace W Y v n ω ∈ A n})\n          Filter.atTop (nhds 0)\n",
+    "state": "preparing",
+    "target_digest": "664c6ee910362e96e3c2e235b428f8b15269ca29121e8d37bcdf9e2fd1d7b654"
+  },
+  "target_id": "proposition"
+}

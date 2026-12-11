@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one are excluded by strict inequalities. The graph witnesses must be non-isomorphic as rooted graphs, which also excludes two copies with matching roots.",
+      "clause": "rooted-pair-and-shared-noise",
+      "conclusion": "The existential direction asks for a rooted pair whose complete root observations resist asymptotically reliable distinction at the common parameter.",
+      "definitions": "A rooted isomorphism is a vertex bijection that preserves adjacency in both directions and sends the first root to the second. Lean negates its existence.",
+      "dependencies": "The outer witness block refers to the two graph predicates, two process models and final measurable testing condition in the same closed proposition.",
+      "hypotheses": "Both graph predicates must hold, and the noise parameter must be strictly between zero and one before either model law can be used.",
+      "nonvacuity": "Connected simple graphs with positive finite degree admit different rooted isomorphism types, for instance an edge and a triangle. The observation property remains an obligation.",
+      "quantifiers": "The two graphs, their designated roots and a single real noise parameter are jointly existentially quantified. Both process laws use that same parameter.",
+      "scope_and_credit": "Page thirty-four ends the opening paragraph of Other models with this existence question. Benjamini, Helman Tov and Zhukovskii pose it, using the rooted comparison framework from the preceding page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no bound on the size of the vertex set or on the degrees taken across all vertices. A singleton with no neighbor falls outside the copying model.",
+      "clause": "allowable-graphs",
+      "conclusion": "Every admissible finite or infinite rooted graph can be represented on a subset of the natural numbers because successive finite balls cover the connected graph.",
+      "definitions": "SimpleGraph encodes an undirected graph without loops. An equivalence between the vertex types is tested against both adjacency and the designated roots.",
+      "dependencies": "Local finiteness yields the finite neighbor cardinality used in the copying rate. Positive degree makes this cardinality strictly positive.",
+      "hypotheses": "Connectivity is inherited from Section One. The uniform copying rule on the discrete neighbor set requires finite positive degree at each vertex.",
+      "nonvacuity": "Connected graphs such as an edge and the doubly infinite path meet the domain assumptions, showing the representation admits both finite and infinite examples.",
+      "quantifiers": "Both graphs must be connected, and each vertex of each graph must have finitely many neighbors and at least one neighbor.",
+      "scope_and_credit": "Section One on page two specifies a connected graph that need not be finite and uniform neighbor choice. Page thirty-three identifies the rooted isomorphism comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial opinions are sampled at time zero. The two hypotheses have separate model measures and need no shared coupling or aligned clock rings.",
+      "clause": "initial-opinions-and-primitive-independence",
+      "conclusion": "Independence of these coordinates yields independent initial opinions, all independent waiting times, and independence of initial opinions from the clocks and updates.",
+      "definitions": "The sample consists of an initial bit per vertex and a waiting time with its update mark for every ring index at each vertex. The coordinate maps distinguish initial coordinates from ring coordinates.",
+      "dependencies": "The coordinate maps use the product measurable spaces on the sample. The factorization of the marked waiting law supplies independence of the mark from its own waiting time.",
+      "hypotheses": "Each model is a probability measure. The initial coordinates have fair marginals, and a ring coordinate has the marked exponential law specified by the joint tails.",
+      "nonvacuity": "The fair initial laws and marked waiting laws give compatible finite cylinder probabilities and a product probability measure on the countable sample coordinates.",
+      "quantifiers": "For every vertex each initial bit has probability one half. Joint independence ranges over all vertex-initial coordinates and all vertex-and-ring coordinates.",
+      "scope_and_credit": "The independent fair initial bits reproduce Section One on page two. The asynchronous clock construction is part of the continuous-time convention used to instantiate the page thirty-four question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first arrival sums one wait, and arrival times diverge for each vertex. The strict noise bounds retain both types of updates, including for degree-one vertices.",
+      "clause": "poisson-clocks-and-update-marks",
+      "conclusion": "At threshold zero the listed disjoint mark events exhaust probability one. Their exponential joint tails factor, so neither non-neighbor marks nor nonpositive waits contribute and waiting times are independent of choices.",
+      "definitions": "A sum mark records either the fresh bit or the selected neighbor. Cumulative sums of the positive independent exponential waiting times are the rate-one Poisson arrival times.",
+      "dependencies": "The independent coordinate family controls all clocks and marks. The degree denominator is defined by the graph predicate and the tail uses real exponentiation followed by conversion to a nonnegative probability.",
+      "hypotheses": "The common positive noise probability is divided equally between the two fresh bits. Its complement is divided equally over the finite nonempty neighborhood.",
+      "nonvacuity": "For each vertex the finite list of mark probabilities sums to one because its degree is positive. The exponentiated tail gives a normalized exponential waiting law.",
+      "quantifiers": "Each vertex and ring index has the same rate-one waiting-time tail at every nonnegative threshold. Mark probabilities range over both fair bits and all actual neighbors.",
+      "scope_and_credit": "Section One supplies the refresh and copying probabilities. Other models identifies asynchronous continuous time without specifying a clock rate. The frozen manuscript uses common unit-rate clocks, with any common positive rate related by deterministic time rescaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first ring occurs strictly after time zero and there is no accumulation of rings at a single vertex in finite time. A copy reads a left limit even in the event of a coincident ring.",
+      "clause": "path-dynamics",
+      "conclusion": "The ring-time value is the post-update bit, and the copied value is the left limit of the selected neighbor. This realizes the specified continuous-time process.",
+      "definitions": "The initial opinion persists until the first ring. The half-open holding interval beginning at each ring has the updated value for its full duration.",
+      "dependencies": "For a countable family of rings all backward chains terminate almost surely. This gives a unique path on a full-measure event, with measurable evaluations from the clock and mark coordinates. The null exception is encoded by the model predicate.",
+      "hypotheses": "A refresh uses the sampled bit. A copy requires adjacency and agrees with the selected neighbor throughout a sufficiently short left interval ending at the current ring.",
+      "nonvacuity": "Conditional on the clocks, a backward dependency chain reveals fresh marks at strictly decreasing ring times and stops at a refresh or initial bit almost surely, since each unrevealed mark has the same positive refresh probability.",
+      "quantifiers": "Almost surely, the path rules hold at every vertex and every nonnegative time, with an update rule for every natural-number ring index.",
+      "scope_and_credit": "The source distinguishes asynchronous update times from the simultaneous discrete updates used in the star theorem. The manuscript fixes the corresponding left and right conventions explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean includes the zero horizon and hence its single time coordinate. A finite extra initial test has no effect on the asymptotic decision condition.",
+      "clause": "full-root-observation",
+      "conclusion": "A decision event can depend measurably on the continuous-time prefix at the root, including any observed opinion changes within the interval.",
+      "definitions": "The trace is the evaluation of the path at the designated root. The function space uses its coordinate-generated product measurable structure.",
+      "dependencies": "The trace is defined using the closed real interval and the Boolean opinion type. At each horizon both model traces take values in the same measurable space.",
+      "hypotheses": "Each individual path evaluation is measurable under the relevant probability model, which implies measurability of the whole trace into the product space.",
+      "nonvacuity": "The binary path spaces contain constant paths, and evaluation events are measurable. The full trace space includes all observations produced by the process.",
+      "quantifiers": "For each horizon the trace has a binary coordinate at every real time in the closed interval from zero to that horizon.",
+      "scope_and_credit": "Section One on page two restricts observation to the given vertex. Other models on page thirty-four changes the clock to continuous time, so the manuscript uses full real-time prefixes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any real-time test sequence with success for all sufficiently large horizons restricts to integer horizons. Conversely a test at a real horizon can use the prefix ending at its integer part.",
+      "clause": "asymptotic-testing-direction",
+      "conclusion": "The forbidden limits are one for membership under the first hypothesis and zero for membership under the second. Marginal correct-decision probabilities tend jointly to one by the union bound on the two errors.",
+      "definitions": "At each horizon the same decision set is used under both hypotheses. Its members declare the first graph and its complement declares the second graph.",
+      "dependencies": "Measurability of both trace preimages follows from coordinate measurability and the product path space. The asymptotic condition uses atTop and the neighborhoods of one and zero.",
+      "hypotheses": "One evaluates the trace preimage in the first model measure and in the second model measure. The two laws are evaluated with the same noise parameter.",
+      "nonvacuity": "Constant decision sets are available for every horizon, but cannot satisfy both limits. The condition admits arbitrary measurable rules rather than a single preselected statistic.",
+      "quantifiers": "The proposition negates the existence of a sequence whose event at every horizon is measurable and whose two limiting probability requirements both hold.",
+      "scope_and_credit": "Section One gives the asymptotic two-hypothesis comparison. The continuous-time question inherits the criterion, while the discrete repetition variance question uses a different statistic and conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b5b2380b99079c8198b43060edf2d4dcf8284ecc1cf28fa046a2af198d720697",
+  "repository": "lean4human/L4H-20261211-055356-DE9D-ContinuousTimeNoisyVoterIndistinguishableGraphs",
+  "reviewer_operation": "site-review-Yg91qhdf1JWog_4_-B5jmfqLtW8o6s-tHwTtN6q9V5c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the complete question in the opening paragraph of Other models on page thirty-four. It follows the graph and comparison setup from pages two and thirty-three and checks the shared noise, initial law, asynchronous updates, entire root observations and both directions of the excluded test limits. The common unit-rate clocks and integer observation horizons are explicit conventions in the manuscript. The proposition retains the source question’s existential direction and preserves finite and infinite graphs.",
+  "source_digest": "adbd548a3e047873306ad5f563063e70490efdb5606e8ce309789bec3c3d205e",
+  "target_id": "proposition"
+}
