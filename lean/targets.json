@@ -24,6 +24,30 @@
           "value": "本题考察顶点异步更新且噪声为正时，同一顶点的完整时间轨迹是否仍然可能无法区分两张不同构的有根图。解答将说明这种局部观测的识别能力。"
         }
       },
+      "review": {
+        "boundary_cases": "Noise endpoints and a vertex with no neighbor are outside the specified update law. All windows include time zero and their right endpoint. Adding a horizon of length zero and restricting to integer windows preserve the asymptotic testing condition.",
+        "correspondence": {
+          "conclusion": "The proposition asks for existence of a non-isomorphic rooted pair at one common noise level such that no measurable decision sequence on full root prefixes can be correct with probability tending to one under both graph hypotheses.",
+          "correspondence": "The graph and model witnesses appear before the negated decision-sequence quantifier. Membership in the common region tends to probability one under the first law and zero under the second law in the excluded test.",
+          "definitions": "The review connects the root observation test in Section One, the non-isomorphic rooted comparison in Section Seven, and the asynchronous mechanism in Other models.",
+          "hypotheses": "Both graphs are connected, simple and locally finite with nonempty neighborhoods. The models share one strictly intermediate noise level, independent fair initial bits and the unit-rate Poisson update convention.",
+          "reviewer": "site-review-Yg91qhdf1JWog_4_-B5jmfqLtW8o6s-tHwTtN6q9V5c",
+          "scope": "This is the separately posed continuous-time question in the original authors’ paper. Its domain includes connected locally finite finite and infinite graphs. The paper’s discrete-time star theorem and the separately posed repetition variance question give context.",
+          "source_statement": "The independent question appears in the closing sentence of the opening paragraph of Other models on printed and PDF page thirty-four of the second arXiv version."
+        },
+        "dependencies": "The statement imports Mathlib and defines the model, both root traces and the testing condition inside one closed proposition. Measurability is coordinatewise on the product space. Lean elaboration belongs to the service and topic repository CI.",
+        "domains": "Each rooted connected locally finite graph has countably many vertices by exhaustion by finite balls. The encoding on subsets of the natural numbers includes every such graph, and observations range over closed real intervals.",
+        "evidence": {
+          "audit_sha256": "2141e8e66d9bc637b7ec1e14d7dc0105283611a68af726f1b0522634d9b0e036",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5b2380b99079c8198b43060edf2d4dcf8284ecc1cf28fa046a2af198d720697"
+        },
+        "nonvacuity": "Positive finite degrees normalize the copying law. Independent marked exponential waits define a product model, and the positive refresh probability gives almost-sure termination of ancestral traces for the countable collection of clock events.",
+        "preparer": "site-publication-a094abbdba09a2ffc74326b2e3cc8820bc95a97d",
+        "reviewer": "site-review-Yg91qhdf1JWog_4_-B5jmfqLtW8o6s-tHwTtN6q9V5c",
+        "source_sha256": "adbd548a3e047873306ad5f563063e70490efdb5606e8ce309789bec3c3d205e",
+        "target_digest": "664c6ee910362e96e3c2e235b428f8b15269ca29121e8d37bcdf9e2fd1d7b654"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "a094abbdba09a2ffc74326b2e3cc8820bc95a97d",
         "sha256": "adbd548a3e047873306ad5f563063e70490efdb5606e8ce309789bec3c3d205e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "664c6ee910362e96e3c2e235b428f8b15269ca29121e8d37bcdf9e2fd1d7b654"
     }
   }
